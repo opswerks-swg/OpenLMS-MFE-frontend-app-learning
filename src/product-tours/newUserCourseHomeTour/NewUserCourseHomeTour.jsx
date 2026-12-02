@@ -37,8 +37,10 @@ const tabNavigationCheckpoint = {
     id="tours.tabNavigationCheckpoint.body"
     defaultMessage="These tabs can be used to access other course materials, such as your progress, syllabus, etc."
   />,
-  placement: 'bottom',
-  target: '#courseTabsNavigation',
+  // Anchor to the first tab: both #courseTabsNavigation and the tab list span the full
+  // row, so targeting them centers the checkpoint / points its arrow at empty space.
+  placement: 'bottom-start',
+  target: '#courseTabsNavigation .nav-underline-tabs > :first-child',
   title: <FormattedMessage
     id="tours.tabNavigationCheckpoint.title"
     defaultMessage="Additional course resources"
