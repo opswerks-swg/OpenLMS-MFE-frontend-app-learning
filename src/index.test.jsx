@@ -3,7 +3,7 @@ import {
 } from '@edx/frontend-platform';
 
 // Jest needs this for module resolution
-import * as app from '.'; // eslint-disable-line @typescript-eslint/no-unused-vars
+import * as app from '.';
 
 // These need to be var not let so they get hoisted
 // and can be used by jest.mock (which is also hoisted)
@@ -32,7 +32,7 @@ jest.mock('@edx/frontend-platform', () => ({
   initialize: jest.fn(),
   mergeConfig: jest.fn(),
   getConfig: () => ({
-    FAVICON_URL: 'favicon-url',
+    LMS_BASE_URL: 'http://localhost:18000',
   }),
   ensureConfig: jest.fn(),
 }));
@@ -69,6 +69,13 @@ describe('app registry', () => {
     const callArgs = subscribe.mock.calls[0];
     expect(callArgs[0]).toEqual(APP_READY);
     callArgs[1]();
+
+    // StrictMode > AppProvider > [Helmet > link, ...]
+    const appProvider = mockRender.mock.calls[0][0].props.children;
+    const favicon = appProvider.props.children[0].props.children;
+    expect(favicon.props.rel).toEqual('shortcut icon');
+    expect(favicon.props.href).toEqual(app.getBrandFaviconUrl());
+    expect(favicon.props.href).toEqual('http://localhost:18000/static/indigo/images/favicon.ico');
   });
   test('subscribe: APP_INIT_ERROR.', () => {
     const callArgs = subscribe.mock.calls[1];

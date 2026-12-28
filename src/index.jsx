@@ -37,6 +37,10 @@ import { DECODE_ROUTES, ROUTES } from './constants';
 import PreferencesUnsubscribe from './preferences-unsubscribe';
 import PageNotFound from './generic/PageNotFound';
 
+export const getBrandFaviconUrl = () => (
+  `${getConfig().LMS_BASE_URL}/static/indigo/images/favicon.ico`
+);
+
 subscribe(APP_READY, () => {
   const root = createRoot(document.getElementById('root'));
 
@@ -44,7 +48,7 @@ subscribe(APP_READY, () => {
     <StrictMode>
       <AppProvider store={store}>
         <Helmet>
-          <link rel="shortcut icon" href={getConfig().FAVICON_URL} type="image/x-icon" />
+          <link rel="shortcut icon" href={getBrandFaviconUrl()} type="image/x-icon" />
         </Helmet>
         <PathFixesProvider>
           <NoticesProvider>
